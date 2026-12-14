@@ -136,6 +136,12 @@ Expected time: about **30–45 minutes** on a 14-core CPU. Keep the laptop plugg
 
 Runs that have already finished are **skipped automatically**, so you can simply re-run the command after an interruption.
 
+**Automatic Word report.** At the end, `run_pipeline.py` writes a new Word report to the `reports\` folder in the project root, named `<dataset>_<YYYYMMDD_HHMMSS>.docx` (e.g. `reports\bank_20261214_103439.docx`). Every run creates a **new** file, so older reports are never overwritten. The report contains: key findings (written automatically from the numbers), dataset description, knowledge-graph rules and their validation, a results table (best value in bold), accuracy per classifier, privacy cost, 2 charts, a metric guide, and the list of output files. To create a report again without re-training:
+```powershell
+..\.venv\Scripts\python make_dataset_report.py --dataset bank
+```
+> The research report `KIPPS_Research_Report.docx` (the thesis chapters) is *not* changed by this. The automatic report describes numbers only; the interpretation should still be checked by the researcher.
+
 ### 3.5 Results on the real Bank Marketing data (ε = 3, seed 0)
 
 These are the actual results of `run_pipeline.py --dataset bank` on this laptop (about 35 min of training per method), copied from `code\results\summary_bank.md`:
@@ -166,6 +172,7 @@ Open `code\results\synthetic\bank__KIPPSp__eps3__s0__KGV.csv`. Every row follows
 
 | File | Content |
 |---|---|
+| `reports\bank_<YYYYMMDD_HHMMSS>.docx` | **automatic Word report for this run** (key findings, dataset, rules, results, charts) |
 | `code\results\summary_bank.md` | the summary table above |
 | `code\results\synthetic\bank__KIPPSp__eps3__s0.csv` | **the synthetic, shareable dataset** (5,000-row sample) |
 | `code\results\synthetic\bank__KIPPSp__eps3__s0__KGV.csv` | the same, after the KG validator (0 rule violations) |

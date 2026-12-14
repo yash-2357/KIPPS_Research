@@ -72,3 +72,8 @@ if __name__ == "__main__":
     path, text = summary(a.dataset, a.eps, a.seed)
     sys.stdout.reconfigure(encoding="utf-8")
     print("\n" + text + f"\n\nSummary written to {path}")
+    try:
+        from make_dataset_report import build
+        print("Word report written to", build(a.dataset, a.eps, a.seed))
+    except Exception as e:  # the report must never hide the experiment results
+        print("Word report could not be created:", e)

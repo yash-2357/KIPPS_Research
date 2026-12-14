@@ -5,6 +5,7 @@
 | File | Content |
 |---|---|
 | `RUNNER.md` | **Step-by-step run guide, with a worked example on the real UCI Bank Marketing data** |
+| `reports\` | **Automatic Word report per dataset run**: `<dataset>_<timestamp>.docx` |
 | `KIPPS_Research_Report.docx` | All chapters combined into one Word report, with figures |
 | `01_Paper_Study_and_Critical_Analysis.md` | Summary of the paper, strengths, 8 weaknesses, research questions |
 | `02_Literature_Review.md` | About 45 related papers in 5 research threads, comparison matrix, research gap |
